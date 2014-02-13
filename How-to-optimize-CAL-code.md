@@ -7,7 +7,7 @@ an example of a handmade optimized kernel code.
 
 For example, the following procedure (cf InterFonctions.cal) :
 
-```
+```vhdl
 @optimize_c(condition="OPEN_HEVC_ENABLE", name="put_hevc_qpel_pixel_orcc")
 procedure put_hevc_qpel_pixel_cal(int(size=16) arg1[64*64], uint(size=2) arg2)
 begin
@@ -17,13 +17,13 @@ end
 
 is automatically translated into
 
-```
+```c
 static void InterFunctions_put_hevc_qpel_h_cal(i16 arg1[4096], u8 arg2) {
-   #ifdef OPEN_HEVC_ENABLE
-   put_hevc_qpel_h_orcc(arg1, arg2); // Optimized kernel
-   #else
-   (...) // Standard kernel
-   #endif // OPEN_HEVC_ENABLE
+    #ifdef OPEN_HEVC_ENABLE
+    put_hevc_qpel_h_orcc(arg1, arg2); // Optimized kernel
+    #else
+    (...) // Standard kernel
+    #endif // OPEN_HEVC_ENABLE
 } 
 ```
 
