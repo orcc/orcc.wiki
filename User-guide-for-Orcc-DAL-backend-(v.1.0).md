@@ -1,9 +1,6 @@
 Jani Boutellier
 University of Oulu
 13.01.2014
-version 1.0 (text-only)
-
-## User guide for Orcc DAL backend
 
 ### 1. Overview
 DAL (Distributed Application Layer) is a many-core –oriented programming framework developed at ETH Zürich. DAL applications are written in C but must heed the Kahn Process Networks (KPN) programming model. The DAL Backend for the Orcc compiler enables the designer to write applications in the RVC-CAL actor language and conveniently translate the programs into a DAL-compatible description. This user guide attempts to give an introduction on the DAL Backend and provide guidelines for using it.
