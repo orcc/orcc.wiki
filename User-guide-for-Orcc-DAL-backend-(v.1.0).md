@@ -59,10 +59,15 @@ The second macro affects output buffering on a port basis. By setting the BLOCKS
 Table 1. Speedup provided by different optimizations (Predistortion) on the DAL SingleLinux platform
 
 `Optimization  Running time  Speedup`
+
 `None          40.4s         1.0`
+
 `Input buffering 13.8s 2.9`
+
 `Output buffering 7.0s 5.8`
+
 `Input and output buffering 0.3s 130.3`
+
 `SDF transformation 0.1s 367.0`
 
 ## 5.5 The effectiveness of optimizations
