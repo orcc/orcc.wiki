@@ -49,20 +49,21 @@ Similarly as input buffering, the DAL backend also offers an optimization for ou
 ## 5.4. Adjusting optimizations
 Although all the necessary code for these optimizations (Sections 5.1, 5.2 and 5.3) is generated automatically, the correct functionality of the optimizations cannot be guaranteed for RVC-CAL actor networks that have actors with varying data rates. The main reason behind this is that arbitrary RVC-CAL actor networks may have data-dependent functionality on the actor network level, which means that tokens may not always flow through the same path between the source and sink actors. Formal network-level analysis could probably solve this problem on behalf of the user, but no work into this direction has been done yet. For the moment the user is given the possibility to adjust the functionality of the optimizations with the following two preprocessor macros:
 
-`#define ITER_<actor> <rcount> // e.g. #define ITER_D_P_blkexp 8
-#define BLOCKSZ_<actor>_<port> <bsize> // e.g. #define BLOCKSZ_D_P_blkexp_OUT 128`
+`#define ITER_<actor> <rcount> // e.g. #define ITER_D_P_blkexp 8`
+
+`#define BLOCKSZ_<actor>_<port> <bsize> // e.g. #define BLOCKSZ_D_P_blkexp_OUT 128`
 
 The first one defines the maximum number of iterations that an actor executes on one firing. Considering actor "a" (Section 5.1), default settings make the actor repeat 170 times. With this macro the user can override the default value and set the maximum iterations to less than 170 if the behavior of the network so requires. This macro also affects input buffering in the same fashion.
 The second macro affects output buffering on a port basis. By setting the BLOCKSZ for a port that is affected by output buffering, the user can override the number of tokens aggregated before writing to that port. The example "#define BLOCKSZ_D_P_blkexp_OUT 128" would mean that the port OUT must have 128 written tokens buffered before DAL_write is actually invoked. If not overridden by the user, the default value of BLOCKSZ is the FIFO size (in samples) behind that port.
 
 Table 1. Speedup provided by different optimizations (Predistortion) on the DAL SingleLinux platform
 
-`Optimization Running time Speedup
-None 40.4s 1.0
-Input buffering 13.8s 2.9
-Output buffering 7.0s 5.8
-Input and output buffering 0.3s 130.3
-SDF transformation 0.1s 367.0`
+`Optimization  Running time  Speedup`
+`None          40.4s         1.0`
+`Input buffering 13.8s 2.9`
+`Output buffering 7.0s 5.8`
+`Input and output buffering 0.3s 130.3`
+`SDF transformation 0.1s 367.0`
 
 ## 5.5 The effectiveness of optimizations
 To get an idea on the impact of different optimizations, consider Table 1. The filter_dpd network (of Predistortion) was compiled with various optimization options and FIFO size 2048. In the filter_dpd network all actors have static behavior and input / output token rates of 1. This means that the various optimizations can buffer 2048 tokens between each DAL_read and DAL_write call. The other notable issue is that input buffering and output buffering have some run-time overhead that make them suboptimal when compared to the SDF transformation.
