@@ -20,7 +20,7 @@ DAL has been designed for programming multiprocessor platforms and provides supp
 The DAL backend implements the regular Orcc processor mapping which enables the user to assign actors to processors in the Eclipse launch configuration. However, neither Orcc nor the DAL backend has support for considering multiple applications – this is left to the DAL framework.
 
 ## 3. Installing Orcc with DAL backend
-The Orcc DAL backend is currently available as a Git branch1 of the ordinary Orcc compiler. The DAL backend branch is an extension to regular Orcc and has therefore all the features of Orcc. Installation of the DAL backend branch is identical to the installation procedure of the Orcc developer version2.
+The Orcc DAL backend is currently available as a Git branch of the ordinary Orcc compiler. The DAL backend branch is an extension to regular Orcc and has therefore all the features of Orcc. Installation of the DAL backend branch is identical to the installation procedure of the Orcc developer version.
 Applications for Orcc are available in a related Git repository. Out of these applications, at least "Predistortion" is directly compatible with the DAL backend.
 
 ## 4. Compiling an application with the DAL backend
