@@ -1,7 +1,7 @@
 Jani Boutellier
 University of Oulu
 13.01.2014
-version 1.0
+version 1.0 (text-only)
 
 # User guide for Orcc DAL backend
 
@@ -58,12 +58,12 @@ The second macro affects output buffering on a port basis. By setting the BLOCKS
 
 Table 1. Speedup provided by different optimizations (Predistortion) on the DAL SingleLinux platform
 
-Optimization Running time Speedup 
-None 40.4s 1.0
-Input buffering 13.8s 2.9
-Output buffering 7.0s 5.8
-Input and output buffering 0.3s 130.3
-SDF transformation 0.1s 367.0
+`Optimization Running time Speedup`
+`None 40.4s 1.0`
+`Input buffering 13.8s 2.9`
+`Output buffering 7.0s 5.8`
+`Input and output buffering 0.3s 130.3`
+`SDF transformation 0.1s 367.0`
 
 ## 5.5 The effectiveness of optimizations
 To get an idea on the impact of different optimizations, consider Table 1. The filter_dpd network (of Predistortion) was compiled with various optimization options and FIFO size 2048. In the filter_dpd network all actors have static behavior and input / output token rates of 1. This means that the various optimizations can buffer 2048 tokens between each DAL_read and DAL_write call. The other notable issue is that input buffering and output buffering have some run-time overhead that make them suboptimal when compared to the SDF transformation.
