@@ -1,13 +1,4 @@
-
-This page describes the infrastructure of Orcc.
-Enhancement of the compilation infrastructure by the way of modern
-software engineering techniques such as meta-modeling. A compiler is
-a complex piece of software that requires reliability and robustness
-offered by .
-
-
-Enhanced Dataflow-specific Compilation Infrastructure
------------------------------------------------------
+A compiler is a complex piece of software. Thus, this page describes the infrastructure of Orcc.
 
 ### Multi-Target Compilation Infrastructure
 
@@ -41,8 +32,7 @@ up by the following three steps performed consecutively:
     simplified by the generation of build scripts along with the
     generation of the source code.
 
-![Multi-target trans-compilation infrastructure](orcc-compiler "fig:")
-[fig:orcc-flow]
+![Multi-target trans-compilation infrastructure](https://raw.github.com/orcc/orcc-data/master/wiki/infrastructure/orcc-compiler.png "fig:orcc-flow")
 
 The IR is the key data structure of any compilation infrastructure in the
 sense that analysis and optimizations are applied on it. Actually, one
@@ -72,8 +62,7 @@ development by automating time-consuming and error-prone tasks:
 -   **Documentation:** Models are inherent source of documentation,
     equivalent to UML.
 
-![Compilation flow based on meta-tools](modeling "fig:")
-[fig:model-flow]
+![Compilation flow based on meta-tools](https://raw.github.com/orcc/orcc-data/master/wiki/infrastructure/modeling.png "fig:model-flow")
 
 Meta-modeling also offers many advantages for a compiler infrastructure
 @Floch2011 [@Jezequel2012]. As presented in Figure [fig:model-flow], the
