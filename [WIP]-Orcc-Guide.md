@@ -21,12 +21,12 @@
   4.10 [Statements](#4.10)
   4.11 [Procedures](#4.11)
 5. [Simulation](#5)
-6 [Compilation](#6)
-7 [Native Fuction/Procedure](#7)
+6. [Compilation](#6)
+7. [Native Fuction/Procedure](#7)
     7.1 [Inputting Data from External File](#7.1)
-8 [Profile Information](#8)
-9 [Mapping on Multicores](#9)
-10 [Other Resources](#10)
+8. [Profile Information](#8)
+9. [Mapping on Multicores](#9)
+10. [Other Resources](#10)
 
 <a name="1"/>
 **1. Introduction**
