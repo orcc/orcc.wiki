@@ -14,25 +14,46 @@
   3.2 [Declaring Variables and Constants](#3.2)
 
   3.3 [Data File](#3.3)
+
 4. [Actions](#4)
-	4.1 [Using Variables in an Action](#4.1)
+
+  4.1 [Using Variables in an Action](#4.1)
+
   4.2 [Input/Outputting a List in an Action](#4.2)
+
   4.3 [Activation Conditions of an Action](#4.3)
+
   4.4 [Guard Expression](#4.4)
+
   4.5 [Action Tags](#4.5)
+
   4.6 [Priority Block](#4.6)
+
   4.7 [Action Schedule - Finite State Machine Schedule](#4.7)
+
   4.8 [Initialization Action](#4.8)
+
   4.9 [Non-deterministic Actor](#4.9)
+
   4.10 [Statements](#4.10)
+
   4.11 [Procedures](#4.11)
+
 5. [Simulation](#5)
+
 6. [Compilation](#6)
+
 7. [Native Fuction/Procedure](#7)
+
     7.1 [Inputting Data from External File](#7.1)
+
 8. [Profile Information](#8)
+
 9. [Mapping on Multicores](#9)
+
 10. [Other Resources](#10)
+
+
 
 <a name="1"/>
 **1. Introduction**
@@ -41,8 +62,10 @@
   Open RVC-CAL Compiler (Orcc) is a plugin in Eclipse that supports RVC-CAL code, where RVC-CAL is a subset of CAL that is standardized along MPEG. Orcc can compile RVC-CAL code into various platforms, such as C, Jade, TTA, and Xronos Verilog. To install Orcc, please follow the instruction in http://orcc.sourceforge.net/getting-started/install-orcc/. 
   Before introducing the basics of RVC-CAL code, first try out the simple tutorials: http://orcc.sourceforge.net/tutorials/hello-orcc/ and http://orcc.sourceforge.net/tutorials/a-very-simple-network/, which will give you a basic understanding of how projects in Orcc work. In these two tutorials, C-backend is used to compile RVC-CAL code into C code. Then, CMake is used to generate Makefile in the output folder (outputs from Orcc compilation). Finally, using command “make” will generate the executable of your program. More details on simulation and compilation will be shown later in this guide.
 
+
 <a name="2"/>
 **2. Dataflow Network and XDF File**
+
   A dataflow network is constructed so the data can flow from one actor to another. In Orcc, this can be done through creating a `.xdf` file. Below shows a picture of a dataflow network created in Orcc:
  ![Capture.PNG](http://user-image.logdown.io/user/8539/blog/8443/post/207201/WJXbFXmFRg2H8dgl6Ddk_Capture.PNG)
 In the above pictures, each block represents an instance in the network. Each instance must be pointed to an actor. Between actors, there is a FIFO (first in, first out) channel, where tokens will line up before they are passed from an actor's output port to another actor's input port. Previous tutorials have already shown how to create a dataflow network in Orcc. Basically, to select an actor for an instance, right click on the block, then choose `Set/Update refinement > any actor`. Then, simple drag lines between input/output ports to direct the flow of data. Note that multiple instances can be pointed toward the same actors. Also, the size of FIFO channel can be set under Simulation/Compilation Options. The previous picture is shown through the graphic editor provided by Orcc. However, if we open the `.xdf` file using text editor, something similar to below will show up:
