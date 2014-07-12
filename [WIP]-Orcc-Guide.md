@@ -30,6 +30,7 @@
 
 <a name="1"/>
 **1. Introduction**
+
   CAL is a high-level programming language used to write dataflow actors. It is a dataflow language that is mainly used for parallel implementation. In a usual sequential programming language (e.g. C, Python, Java), it is difficult to parallelize the code. Hence, when come to executing program on multi-core, CAL allows programmer to write simple and understandable code for parallel implementation.
   Open RVC-CAL Compiler (Orcc) is a plugin in Eclipse that supports RVC-CAL code, where RVC-CAL is a subset of CAL that is standardized along MPEG. Orcc can compile RVC-CAL code into various platforms, such as C, Jade, TTA, and Xronos Verilog. To install Orcc, please follow the instruction in http://orcc.sourceforge.net/getting-started/install-orcc/. 
   Before introducing the basics of RVC-CAL code, first try out the simple tutorials: http://orcc.sourceforge.net/tutorials/hello-orcc/ and http://orcc.sourceforge.net/tutorials/a-very-simple-network/, which will give you a basic understanding of how projects in Orcc work. In these two tutorials, C-backend is used to compile RVC-CAL code into C code. Then, CMake is used to generate Makefile in the output folder (outputs from Orcc compilation). Finally, using command “make” will generate the executable of your program. More details on simulation and compilation will be shown later in this guide.
