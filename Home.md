@@ -4,7 +4,7 @@ About Orcc
 * [[Overview of Orcc infrastructure|[WIP]-Compiler-infrastructure]]
 
 Orcc Guide:
-* [[Orcc Guide|[WIP]-Orcc-Guide]]
+* [[Orcc Guide|[WIP]-Orcc-Guild]]
 
 About the C backend:
 * [[How to optimize CAL code|How-to-optimize-CAL-code]]
