@@ -2,13 +2,13 @@
 	This guide introduces basics of RVC-CAL code that is written in Orcc. This is a record for the work done by Tzu-Yin Tai from May 6th, 2014 to June 28th, 2014. The operating system used to run Orcc is Mageia (Linux operating system).
 
 **Table of Contents**
-1 [Introduction](#1)
-2 [Dataflow Network and XDF File](#2)
-3 [Actors and Tokens](#3)
+1. [Introduction](#1)
+2. [Dataflow Network and XDF File](#2)
+3. [Actors and Tokens](#3)
   3.1 [Type Declaration](#3.1)
   3.2 [Declaring Variables and Constants](#3.2)
   3.3 [Data File](#3.3)
-4 [Actions](#4)
+4. [Actions](#4)
 	4.1 [Using Variables in an Action](#4.1)
   4.2 [Input/Outputting a List in an Action](#4.2)
   4.3 [Activation Conditions of an Action](#4.3)
@@ -20,7 +20,7 @@
   4.9 [Non-deterministic Actor](#4.9)
   4.10 [Statements](#4.10)
   4.11 [Procedures](#4.11)
-5 [Simulation](#5)
+5. [Simulation](#5)
 6 [Compilation](#6)
 7 [Native Fuction/Procedure](#7)
     7.1 [Inputting Data from External File](#7.1)
