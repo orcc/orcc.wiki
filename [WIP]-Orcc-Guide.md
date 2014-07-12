@@ -1,6 +1,6 @@
 **Orcc Guide**
 
-	This guide introduces basics of RVC-CAL code that is written in Orcc. This is a record for the work done by Tzu-Yin Tai from May 6th, 2014 to June 28th, 2014. The operating system used to run Orcc is Mageia (Linux operating system).
+This guide introduces basics of RVC-CAL code that is written in Orcc. This is a record for the work done by Tzu-Yin Tai from May 6th, 2014 to June 28th, 2014. The operating system used to run Orcc is Mageia (Linux operating system).
 
 **Table of Contents**
 
