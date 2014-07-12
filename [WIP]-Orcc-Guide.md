@@ -1,4 +1,5 @@
 **Orcc Guide**
+
 	This guide introduces basics of RVC-CAL code that is written in Orcc. This is a record for the work done by Tzu-Yin Tai from May 6th, 2014 to June 28th, 2014. The operating system used to run Orcc is Mageia (Linux operating system).
 
 **Table of Contents**
@@ -68,6 +69,7 @@
 
   A dataflow network is constructed so the data can flow from one actor to another. In Orcc, this can be done through creating a `.xdf` file. Below shows a picture of a dataflow network created in Orcc:
  ![Capture.PNG](http://user-image.logdown.io/user/8539/blog/8443/post/207201/WJXbFXmFRg2H8dgl6Ddk_Capture.PNG)
+
 In the above pictures, each block represents an instance in the network. Each instance must be pointed to an actor. Between actors, there is a FIFO (first in, first out) channel, where tokens will line up before they are passed from an actor's output port to another actor's input port. Previous tutorials have already shown how to create a dataflow network in Orcc. Basically, to select an actor for an instance, right click on the block, then choose `Set/Update refinement > any actor`. Then, simple drag lines between input/output ports to direct the flow of data. Note that multiple instances can be pointed toward the same actors. Also, the size of FIFO channel can be set under Simulation/Compilation Options. The previous picture is shown through the graphic editor provided by Orcc. However, if we open the `.xdf` file using text editor, something similar to below will show up:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -93,6 +95,7 @@ As you can see, `.xdf` file is actually derived from `.xml` format, and it is al
 
 <a name="3"/>
 **3. Actors and Tokens**
+
   Now we take a closer look into the structure of an actor. In actor language, data flow from actors to actors, and each individual value going into and leaving the actor is called a token. The basic structure of an actor includes input/output ports and actions. Within an action, it will take in some tokens from input ports, then modify some values/data, and finally output some tokens through output ports. In Orcc, each `.cal` file represents an actor, and below is a piece of code that shows the basic structure of an actor file:
 ```
 package org.ietr.addorcc;				 // this is the package name
@@ -143,6 +146,7 @@ More detailed explanation on each block of code will be introduced in the later 
 
 <a name="3.1"/>
 **3.1 Type Declaration**
+
   Not all tool chain related to CAL requires type declaration, but in Orcc, type must be declared. Types supported by Orcc are: `int`,`uint`, `String`, `bool`, `float`, and `half`. The size of them can also be specified; if not specified, the default size will be 32 bits. Example code:
 ```
 int (size=8) c := 1;  	     // integer with size = 8 bits
@@ -156,6 +160,7 @@ half h := 1; 				// half precision floating point
 
 <a name="3.2"/>
 **3.2 Declaring Variables and Constants**
+
   Variables and constants are declared differently:
 ```
 int c := 1;  // variable declaration
@@ -165,6 +170,7 @@ int f = 1;   // constant declaration
 
 <a name="3.3"/>
 **3.3 Data File**
+
   There is a special kind of `.cal` file where constants can be defined and be used by all other `.cal` files. This kind of file is usually named as `data.cal` since it can store all the inputting data of other actors. An example of data file:
 ```
 package sw;
@@ -190,6 +196,7 @@ Here, only the value of n is imported.
 
 <a name="4"/>
 **4. Actions**
+
   Within an actor, there are actions. Each action can use tokens from the actor’s input ports to perform different operations, and hence outputting different tokens to different ports. An action doesn't need to use all the input/output ports:
 ```
 actor actor1 () int input1 ==> int source1, int source2:
@@ -222,6 +229,7 @@ Note that only one action can be activated at a given time, and the activation c
 
 <a name="4.1"/>
 **4.1 Using Variables in an Action**
+
   To use a variable in an action, it must be declared somewhere. There are two places to declare/initialize a variable. First, it can be declared outside of actions but within the actor:
 ```
 actor test1 () float in1, float in2 ==> float out1, float out2:
@@ -265,6 +273,7 @@ Here, output tokens' values are directly equal to `a+b` or `a*b`, where the valu
 
 <a name="4.2"/>
 **4.2 Input/Outputting a List in an Action** 
+
   In Orcc, you can define a list, a list of list, and so on. Below shows example of lists defined in the `var` section of an action:
 ```
 List (type:float,size = n*m) list1,
@@ -299,6 +308,7 @@ Here, list of list is like a 2-d array, then `n` becomes the number of columns. 
 
 <a name="4.3"/>
 **4.3 Activation Conditions of an Action**
+
   Action will only be executed/fired when all activation conditions are met:
 1)	All required input tokens are available.
 2)	Guard expression evaluates to true.
@@ -309,6 +319,7 @@ The first condition is quite obvious; if there isn’t enough tokens, action doe
 
 <a name="4.4"/>
 **4.4 Guard Expression**
+
   Each action can have its own `guard` expression, which basically indicates an extra activation condition:
 ```
 actor Actor1 () ==> int(size=8) source1, int source2:
@@ -330,6 +341,7 @@ In the above code, the action will only be triggered when variable `i` is smalle
 
 <a name="4.5"/>
 **4.5 Action Tags**
+
   Before introducing the third and fourth activation conditions, action tags must be introduced first. Priority and actions schedule only happens when there is more than one action within an actor. In such case, differentiation between each action becomes important. This can be done by give each action a name, which is an action tag. Action tag is written in the beginning of the action:
 ```
 actor actor1 () int input1 ==> int source1, int source2:
@@ -346,6 +358,7 @@ In the above code, the first action is given an action tag called `init`, and th
 
 <a name="4.6"/>
 **4.6 Priority Block**
+
   The most basic use of action tag will be the priority block, which indicates which action has the higher priority to be fired:
 ```  
 actor actor1 () int input1 ==> int source1, int source2:
@@ -370,6 +383,7 @@ In the above code, init and run are action tags, indicating `init` has a higher 
 
 <a name="4.7"/>
 **4.7 Action Schedule - Finite State Machine Schedule**
+
   If there is more than one action in an actor, and you want these actions to be fired in a specific order, you can use finite state machine (fsm) to schedule these actions. An example code that uses fsm:
 ```
 actor actor1 () int input1 ==> int source1, int source2:
@@ -399,6 +413,7 @@ Looking at the line of code `schedule fsm s_first:`, `schedule` indicates the st
 
 <a name="4.8"/>
 **4.8 Initialization Action**
+
   There is a special kind of action, initialization action. Such action will only be run once at the very beginning of an actor execution, where no input is available. Hence, an initialization action has no input, but it may produce output. Since this action will run no matter what, it doesn't need to be put into fsm or priority block. An example of initialization action:
 ```
 actor actor1 () int input1 ==> int source1, int source2:
@@ -423,6 +438,7 @@ Here, the initilization action (called `init`) starts with the keyword `initiali
 
 <a name="4.9"/>
 **4.9 Non-deterministic Actor**
+
   Without properly indicating activation conditions for each action, there will be occasions where more than one action can be fired at the same time. An example of such situation will be:
 ```
 actor actor1 () int input1 ==> int source1, int source2:
@@ -439,6 +455,7 @@ In the above situation, both `init` and `run` satisfy all the activation conditi
 
 <a name="4.10"/>
 **4.10 Statements**
+
   There are multiple statements that can be used to perform operation on values.
 1) If-Statement. The syntax for if-statement is:
 ```
@@ -482,6 +499,7 @@ Here integer `s` is a local variable that can be accessed only within the foreac
 
 <a name="4.11"/>
 **4.11 Procedures**  
+
   If you often use a same set of operation, it's also possible to define a procedure that runs through that set of operation. The syntax of a procedure:
 ```
 procedure add1()
@@ -496,6 +514,7 @@ A Procedure take in parameter in the `()`. To call a procedure, simply write `ad
 
 <a name="5"/>
 **5. Simulation**
+
   Orcc has a built-in simulator, as mentioned in the previous tutorial (http://orcc.sourceforge.net/tutorials/hello-orcc/). Basically, right click on a .xdf file in the project, then select (Run as > Orcc simulation). 
 	Some Important things to note:
 1) It does not support `float` and `half` type. Having float/half type in related `.cal` file will result in an error that is similar to below:
@@ -516,6 +535,7 @@ A Procedure take in parameter in the `()`. To call a procedure, simply write `ad
 
 <a name="6"/>
 **6. Compilation**
+
   Here I will only talk about compilation using C-backend since it’s the main backend of Orcc, which means that it has the least bugs and the most functionality. For C-backend, from the RVC-CAL code to a final executable, it actually goes through two compilations. First, RVC-CAL code is compiled into C code, then C code is compiled into an executable. In the beginning of this guide, the tutorials have already shown you the whole process of compilation. Basically, after you use `Run As > Orcc Compilation` to compile a `.xdf` file, lots of file will be generated in the output folder. Under `output_folder > src`, there will be the `.c` file that represents each actor you've written. In other folders, there will also be all kinds of header/linker files. Instead of trying to find out how does each of these files works, the quickest way will be to simply use CMake to generate Makefile, then run the command `make` under `output_folder > build`. After that, an executable will be generated in `output_folder > bin`. One thing to note is, if some contents of your code are changed and you want to regenerate the executable, run the command `make clean` first then run `make`.
   Beside from using CMake, it's also possible to compile the C code directly using command line. However, in order to do this, you will need to know all the related files you need to include in your compilation. Here is an example:
 ```
@@ -577,6 +597,7 @@ Looking at the line of code `Q := Q;`. Here, the first `Q` is referring to my ou
 
 <a name="7"/>
 **7. Native Fuction/Procedure**
+
   Sometimes, you might want to use a block of code that is written in other language directly. This can be done in Orcc through the use of native fuction/prodecure. However, there is a restriction: it can only be the language you want to compile the RVL-CAL code into. For instance, if you are compiling your RVC-CAL code into C using Orcc, then you can use functions that are written in C. An example code that includes native function is as below:
 ```
 package qr_mgs;
@@ -657,6 +678,7 @@ As you can see, `src/example.c` is added into the file. After doing this, you ca
 
 <a name="7.1"/>
 **7.1 Inputting Data from External File**
+
 	Previously we've talked about writing data in `data.cal`. However, it is also possible to input values from an external file (such as a `.txt` file). To achieve this, native function is needed. Again, I will only be discussing in the case of C-backend. Suppose we have a `input.txt` file and we want to read the data in it. C code that will do the job is something like this:
 ```
 void try_file_open(FILE **file, const char *name, const char *rw)
@@ -726,6 +748,7 @@ Here, this actor first tries to open the file, then continues to read the values
 
 <a name="8"/>
 **8. Profile Information**
+
   Profile information is useful in many ways. To gather profile information for C code, there are different profilers available. Here we will talk about using GNU Gprof since it can compute the execution time of each function. When using CMake, it will not include the `-pg` flag. To include it, open the file `output_folder/CmakeLists.txt`, then add a line `set (CMAKE_C_FLAGS "-pg")` to it, resulting in something like this:
 ```
 # Generated from 1round
@@ -769,6 +792,7 @@ As you can see, it now shows the scheduler's workload, actor's workload, action'
 
 <a name="9"/>
 **9. Mapping on Multicores**
+
   At the very start, dataflow programming has been used mainly for parallel implementation; basically, to run on multicores. Program written in RVC-CAL is consisted of actors. Now, the important things are to map different actors to different cores, such that all cores have about the same amount of workload. To do this, we can use the profile information provided by Orcc to see each actor's workload, and then map actors to different cores. In Orcc, `.xcf` file is used to store mapping information. Normally, the `.xcf` file generated by Orcc looks like this:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -841,6 +865,7 @@ Each `Partition id` represents a different core. Since my CPU has four cores, I'
 
 <a name="10"/>
 **10. Other Resources**
+
 - CAL Language Report: http://embedded.eecs.berkeley.edu/caltrop/docs/LanguageReport/
 	- This report basically outlines the standard of CAL code. However, please note that RVC-CAL is actually a subset of CAL. Hence, reading this report may provide some sense of CAL language, but may not be useful for actually writing RVC-CAL code in Orcc.
 - RVC-CAL Standard: https://www.iso.org/obp/ui/#iso:std:iso-iec:23001:-4:ed-2:v1:en
