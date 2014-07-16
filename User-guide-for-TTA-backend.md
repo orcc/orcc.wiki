@@ -1,5 +1,3 @@
-# Discovering the TTA backend of Orcc
-
 The TTA backend implements a full co-synthesis flow to execute an RVC-CAL application on a highly configurable embedded multi-core platform based on [Transport-Trigger Architecture](http://en.wikipedia.org/wiki/Transport_triggered_architecture).
 
 ## Start with Orcc
