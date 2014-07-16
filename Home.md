@@ -12,4 +12,5 @@ About the C backend:
 * [[How to easily profile a CAL application|How-to-profile-an-application]]
 
 About other backends:
-* [[User guide for Orcc DAL backend|User-guide-for-Orcc-DAL-backend-(v.1.0)]]
+* [[User guide for Orcc DAL backend|User-guide-for-Orcc-DAL-backend]]
+* [[User guide for TTA backend|User-guide-for-TTA-backend]]
