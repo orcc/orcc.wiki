@@ -1,4 +1,3 @@
-
 # Write a very simple Network
 ## Setup a new Orcc projet
 <dl>
@@ -11,7 +10,7 @@
 ![](http://i.imgur.com/sFNxvnJ.png?1)
 ## Implements actors
 <dl>
-  <dd>You should implement each actor using RVC-CAL language. For each actor, you have to create a standard file. For example, the first actor to implement have to be written in the file Add.cal and so on:</dd>
+  <dd>You should implement each actor using RVC-CAL language. For each actor, you have to create a standard file in the right package. For example, the first actor to implement have to be written in the file Add.cal and so on:</dd>
 </dl>
 <dl>
 <dt>Add.cal source:</dt>
