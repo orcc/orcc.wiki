@@ -9,7 +9,10 @@
 * Specify an output folder: D:\addOrcc for example. A folder named HLSBackend will be created automatically.
 * In Options > compile XDF network, set the XDF name as org.ietr.addorcc.AddOrcc (The subnetwork):
 ![](http://i.imgur.com/TYpaRq5.png?1)
- 
+<dl>
+  <dd> If Orcc generation of the HLS Backend succeded, the compilation console shows the following:</dd> 
+</dl>
+![](http://i.imgur.com/0z0Cqua.png?1)
                                                
 
                                             
