@@ -36,10 +36,15 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
 ![](http://i.imgur.com/HkrZFwq.png?1)
 ## Build the Orcc network
 <dl>
-  <dd>You have to create a new Orcc Network (File > New > Other...) and a new Orcc Sub-network. Name the top Network TopAddOrcc.xdf and the sub-network AddOrcc.xdf:</dd>
+  <dd>You have to create a new Orcc Network (File > New > Other...) and a new Orcc Subnetwork. Name the top Network TopAddOrcc.xdf and the subnetwork AddOrcc.xdf:</dd>
 </dl>
 ![](http://i.imgur.com/eAVt9Sk.png?1)
 ![](http://i.imgur.com/7evbWTT.png?1)![](http://i.imgur.com/IFwr4WO.png?1)
 <dl>
-  <dd>Try to reproduce the top network and the sub-network using the palette on the right of the network editor.</dd> 
+  <dd>Try to reproduce the following top network and the subnetwork using the palette on the right of the network editor:</dd> 
 </dl>
+* Instance Actor1 is associated to the actor Actor1.cal
+* Instance Actor2 is associated to the actor Actor2.cal
+* Instance Actor3 is associated to the actor Actor3.cal
+* Instance AddOrcc is associated to the subnetwork AddOrcc.xdf
+![](http://i.imgur.com/W5xL4fF.png?1)
