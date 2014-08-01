@@ -34,7 +34,10 @@
 ![](http://i.imgur.com/HkrZFwq.png?1)
 ## Build the Orcc network
 <dl>
-  <dd>You have to create a new Orcc Network (File > New > Other...) and a new Orcc Subnetwork. Name the top Network TopAddOrcc.xdf and the subnetwork AddOrcc.xdf:</dd>
+  <dd>You have to create new Orcc Networks (File > New > Other...):
+<dd> 1. a top Network TopAddOrcc.xdf </dd>
+<dd> 2. a subnetwork AddOrcc.xdf </dd>
+</dd>
 </dl>
 ![](http://i.imgur.com/eAVt9Sk.png?1)
 ![](http://i.imgur.com/7evbWTT.png?1)![](http://i.imgur.com/IFwr4WO.png?1)
