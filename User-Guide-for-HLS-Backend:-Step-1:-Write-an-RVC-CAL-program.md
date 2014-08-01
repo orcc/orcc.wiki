@@ -1,13 +1,4 @@
-This user guide provides directions to obtain RTL descriptions from RVC-CAL descriptions using Orcc and Vivado HLS tools.
-* Compile RVC-CAL network to C++ and VHDL code using Orcc's HLS backend.
-* Compile the C++ code to VHDL with Vivado HLS.
-* Synthesise the VHDL from Orcc and Vivado HLS to an FPGA using Xilinx ISE.
- 
- 
-This compilation sequence is supported by the following software tools:
-* Eclipse (with Orcc installed)
-* Xilinx ISE Design toolset
-* Xilinx Vivado HLS
+
 
 # Write a very simple Network
 ## Setup a new Orcc projet
