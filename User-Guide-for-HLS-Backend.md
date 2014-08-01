@@ -14,5 +14,5 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
 <dl>
   <dd>You should implement each actor using RVC-CAL language. For each actor, you have to create a standard file. For example, the first actor to implement have to be written in the file Add.cal:</dd>
 </dl>
-![](http://i.imgur.com/6Kb5vcC.png?1)
+![](http://i.imgur.com/28Dneoe.png?1)
 
