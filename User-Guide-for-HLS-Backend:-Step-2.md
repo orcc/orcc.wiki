@@ -17,11 +17,12 @@
   <dd>Check the output folder "HLSBackend" and see what has been generated:</dd> 
 </dl>
 ![](http://i.imgur.com/eAq1FCi.png?1)
-* Batch Command Folder:
--  Command.bat to generate HDL files for the Whole network.
--  Command_Actor.bat to generate HDL files for one actor individually.
-* Actor.cpp: c code of the actor
-* 
+* Batch Command Folder: 1- "Command.bat" to generate HDL files for the Whole network.
+2- "Command_Actor.bat" to generate HDL files for one actor individually.
+* "Actor.cpp": c HLS code of the actor compatible withy Vivado HLS
+* "Script_Actor.tcl": will setup the Vivado HLS project: suProject_Actor
+* "TopVHDL" folder: Contains VHDL files "NetworkTop.vhd" and "Network_TopTestBench.vhd" for simulating and synthesizing the whole Network
+* "ActorTopVHDL" folder: Contains VHDL files "ActorTop.vhd" and "Actor_TopTestBench.vhd" for simulating and synthesizing an actor in a standalone fashion
 <dl>
   <dd> We will explain in what stage each file will be useful in the following steps. </dd> 
 </dl>                                             
