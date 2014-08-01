@@ -35,4 +35,7 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
 </dl>
 ![](http://i.imgur.com/HkrZFwq.png?1)
 ## Build the Orcc network
-You have to create a new Orcc Network (File > New > Other...):
+<dl>
+  <dd>You have to create a new Orcc Network (File > New > Other...):</dd>
+</dl>
+![](http://i.imgur.com/eAVt9Sk.png?1)![](http://i.imgur.com/7evbWTT.png?1)
