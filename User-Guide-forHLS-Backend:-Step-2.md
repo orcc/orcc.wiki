@@ -7,7 +7,7 @@
 * Run > Run Configurations 
 * In Compilation settings > Backend, select HLS (Experimental).
 * Specify an output folder: D:\addOrcc for example. A folder named HLSBackend will be created automatically.
-* In Options > compile XDF network, set the XDF name as org.ietr.addorcc.AddOrcc (To precise it is a subnetwork):
+* In Options > compile XDF network, set the XDF name as org.ietr.addorcc.AddOrcc (The subnetwork):
 ![](http://i.imgur.com/TYpaRq5.png?1)
  
                                                
