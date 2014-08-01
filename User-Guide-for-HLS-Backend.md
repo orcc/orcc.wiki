@@ -10,6 +10,9 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
   <dd>Then you can make a new package (File > New > Package):</dd>
 </dl>
 ![](http://i.imgur.com/sFNxvnJ.png?1)
- 
-
+## Implements actors
+<dl>
+  <dd>You should implement each actor using RVC-CAL language. For each actor, you have to create a standard file. For example, the first actor to implement have to be written in the file Add.cal:</dd>
+</dl>
+![](http://i.imgur.com/6Kb5vcC.png?1)
 
