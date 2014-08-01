@@ -5,7 +5,7 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
 <dl>
   <dd>First of all you need to create a new Orcc project in Eclipse (File > New > Other...). You can name it AddOrcc (for example):</dd>
 </dl>
-![](http://i.imgur.com/uY26JT3.png?1)![](http://i.imgur.com/nVL4auB.png?1)
+![](http://i.imgur.com/dO9ctBN.png?1)![](http://i.imgur.com/nVL4auB.png?1)
 <dl>
   <dd>Then you can make a new package (File > New > Package):</dd>
 </dl>
