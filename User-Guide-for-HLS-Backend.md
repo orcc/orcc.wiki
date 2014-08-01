@@ -1,5 +1,14 @@
 This user guide provides directions to obtain RTL descriptions from RVC-CAL descriptions using Orcc and Vivado HLS tools.
+* Compile RVC-CAL network to C++ and VHDL code using Orcc's HLS backend.
+* Compile the C++ code to VHDL with Vivado HLS.
+* Synthesise the VHDL from Orcc and Vivado HLS to an FPGA using Xilinx ISE.
  
+ 
+This compilation sequence is supported by the following software tools:
+* Eclipse (with Orcc installed)
+* Xilinx ISE Design toolset
+* Xilinx Vivado HLS
+
 # Write a very simple Network
 ## Setup a new Orcc projet
 <dl>
@@ -12,7 +21,7 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
 ![](http://i.imgur.com/sFNxvnJ.png?1)
 ## Implements actors
 <dl>
-  <dd>You should implement each actor using RVC-CAL language. For each actor, you have to create a standard file. For example, the first actor to implement have to be written in the file Add.cal:</dd>
+  <dd>You should implement each actor using RVC-CAL language. For each actor, you have to create a standard file. For example, the first actor to implement have to be written in the file Add.cal and so on:</dd>
 </dl>
 <dl>
 <dt>Add.cal source:</dt>
