@@ -1,4 +1,4 @@
-# Compile the HLS BACKEND
+# Compile RVC-CAL program using the HLS BACKEND
 <dl>
   <dd>As for video decoder programming, Actor1 and Actor 2 import data files and Actor3 prints the results. In the C Backend you should use the Top Network (TopAddOrcc.xdf) to recuperate data. However, in the HLS Backend, you should use the subNetwork with input and output ports(AddOrcc.xdf).</dd> 
 </dl>
