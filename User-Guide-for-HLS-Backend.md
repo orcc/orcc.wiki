@@ -29,6 +29,10 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
 <dl>
 <dt>Actor2.cal source:</dt>
 </dl>
+![](http://i.imgur.com/Irg2hTx.png?1)
 <dl>
 <dt>Actor3.cal source:</dt>
 </dl>
+![](http://i.imgur.com/HkrZFwq.png?1)
+Build the Orcc network## 
+You have to create a new Orcc Network (File > New > Other...):
