@@ -18,8 +18,8 @@
 </dl>
 ![](http://i.imgur.com/eAq1FCi.png?1)
 * Batch Command Folder:
-1. Command.bat to generate HDL files for the Whole network.
-2. Command_Actor.bat to generate HDL files for one actor individually.
+-  Command.bat to generate HDL files for the Whole network.
+-  Command_Actor.bat to generate HDL files for one actor individually.
 * Actor.cpp: c code of the actor
 * 
 <dl>
