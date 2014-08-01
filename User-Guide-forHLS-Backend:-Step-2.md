@@ -13,6 +13,10 @@
   <dd> If Orcc generation of the HLS Backend succeded, the compilation console shows the following:</dd> 
 </dl>
 ![](http://i.imgur.com/0z0Cqua.png?1)
+<dl>
+  <dd>Check the output folder see what has been generated:</dd> 
+</dl>
+![](http://i.imgur.com/eAq1FCi.png?1)
                                                
 
                                             
