@@ -1,4 +1,4 @@
-This user guide provides directions to obtain RTL descriptions from RVC-CAL descriptions using Open RVC-CAL Compiler [(Orcc)](http://orcc.sourceforge.net/) and [Xilinx Vivado HLS](www.xilinx.com/products/design-tools/vivado/integration/index.htm) tools.
+This user guide provides directions to obtain RTL descriptions from RVC-CAL descriptions using Open RVC-CAL Compiler [(Orcc)](http://orcc.sourceforge.net/) and [Xilinx Vivado HLS](http://www.xilinx.com/products/design-tools/vivado/integration/esldesign/.) tools.
 * Step 1: [Write a simple RVC-CAL program](https://github.com/orcc/orcc/wiki/User-Guide-for-HLS-Backend:-Step-1)
 * Step 2: [Compile RVC-CAL program to C++ and VHDL codes using Orcc's HLS backend.](https://github.com/orcc/orcc/wiki/User-Guide-for-HLS-Backend:-Step-2)
 * Step 3: Compile the C++ code to VHDL with Vivado HLS.
