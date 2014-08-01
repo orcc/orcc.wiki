@@ -48,3 +48,4 @@ This user guide provides directions to obtain RTL descriptions from RVC-CAL desc
 * Instance Actor3 is associated to the actor Actor3.cal
 * Instance AddOrcc is associated to the subnetwork AddOrcc.xdf
 ![](http://i.imgur.com/W5xL4fF.png?1)
+As for video decoder programming, Actor1 and Actor 2 import data files and Actor3 prints the results. In the C Backend you should use the Top Network to recuperate data as TXT files. However, in the HLS Backend, you should use the subNetwork and then simulate it using the TXT files.
