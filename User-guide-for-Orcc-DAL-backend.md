@@ -1,6 +1,6 @@
 Jani Boutellier
 University of Oulu
-13.01.2014
+25.08.2014
 
 ### 1. Overview
 DAL (Distributed Application Layer) is a many-core –oriented programming framework developed at ETH Zürich. DAL applications are written in C but must heed the Kahn Process Networks (KPN) programming model. The DAL Backend for the Orcc compiler enables the designer to write applications in the RVC-CAL actor language and conveniently translate the programs into a DAL-compatible description. This user guide attempts to give an introduction on the DAL Backend and provide guidelines for using it.
@@ -18,12 +18,11 @@ DAL has been designed for programming multiprocessor platforms and provides supp
 The DAL backend implements the regular Orcc processor mapping which enables the user to assign actors to processors in the Eclipse launch configuration. However, neither Orcc nor the DAL backend has support for considering multiple applications – this is left to the DAL framework.
 
 ## 3. Installing Orcc with DAL backend
-The Orcc DAL backend is currently available as a Git branch of the ordinary Orcc compiler. The DAL backend branch is an extension to regular Orcc and has therefore all the features of Orcc. Installation of the DAL backend branch is identical to the installation procedure of the Orcc developer version.
-Applications for Orcc are available in a related Git repository. Out of these applications, at least "Predistortion" is directly compatible with the DAL backend.
+The DAL backend is a regular part of the Orcc compiler available either through the Orcc binary release or the Orcc developer version. Applications for Orcc are available in a related Git repository. Out of these applications, at least "Predistortion" is directly compatible with the DAL backend.
 
 ## 4. Compiling an application with the DAL backend
 Compiling an application for DAL follows the same procedure as most Orcc backends. Here, the "Predistortion" application is used as an example.
-In the Compilation settings tab the user should set the Project as "Predistortion" and the Backend as "DAL". We assume that the output folder for code generation is the subfolder "<dal_root>/examples/example0/app1", but this can be changed as needed.
+In the Compilation settings tab the user should set the Project as "Predistortion" and the Backend as "DAL". We assume that the output folder for code generation is the subfolder ""<dal-root>/dal-benchmarks/workload/CalGenerated/app1", but this can be changed as needed.
 The Options region enables the user to enable or disable some code optimization-related features of the DAL backend. Currently, the Classify actors, Input buffering and Output buffering are supported and are explained in detail in Section 5 of this document. Merge static actors together and Merge static actions together have not been tested in conjunction with the DAL backend and should therefore not be used at the moment.
 Changing the tab to Compilation options enables the user to set the default FIFO size of the application. FIFO size can have a major impact on the application performance in DAL and should therefore be set to a sufficient size (>= 4096) if possible. If the user wants to fine-tune the size of individual FIFOs, this is done by selecting and modifying properties of individual FIFOs in the application graph
 Finally, the Mapping tab enables the user to specify the target processor for each actor in the application. If some actor is (or all are) left without a specified processor the default value "core_2" will be used for that actor in the generated "mapping1.xml" file. By default, the SingleLinux target of DAL is used.
