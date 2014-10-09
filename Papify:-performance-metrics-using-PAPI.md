@@ -8,9 +8,7 @@ It is quite simple to profile your application with Papify:
 
 1. First, you need to add the @papify annotation above of the actors you need to profile and include with that as many attributes as PAPI events you want to add to the profiling. You can check available events for your platform using the command _papi_avail_.
 
-2. You need to add the @papify annotation (with no other attributes) on top of the actions you need to profile inside the previously annotated actor.
-
-[Steps 1 and 2 examplified here](http://i.imgur.com/EiIcTXO.png)
+2. You need to add the @papify annotation (with no other attributes) on top of the actions you need to profile inside the previously annotated actor. [Steps 1 and 2 examplified here](http://i.imgur.com/EiIcTXO.png)
 
 3. Finally, activate the Papify option in the _Compilation settings tab_ inside the _Run Configurations_ screen.
 
