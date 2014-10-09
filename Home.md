@@ -17,3 +17,4 @@ About other backends:
 
 Profile CAL Orcc programs:
 * [[TURNUS|http://www.github.com/turnus]] the open-source dataflow co-exploration framework
+* [[Papify: performance metrics using PAPI |Papify:-performance-metrics-using-PAPI-(WIP)]]
