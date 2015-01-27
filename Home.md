@@ -5,6 +5,9 @@ About Orcc
 
 Orcc Guide:
 * [[Orcc Guide|[WIP]-Orcc-Guide]]
+* [Network editor: basic usage](http://youtu.be/Y9PsjQFHIws)
+* [Network editor: new features](http://youtu.be/zB6vC0IoieU)
+* [Network editor: specific cases](http://youtu.be/nsqyH9QIT5E)
 
 About the C backend:
 * [[How to optimize CAL code|How-to-optimize-CAL-code]]
