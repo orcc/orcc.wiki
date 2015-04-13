@@ -680,6 +680,7 @@ As you can see, `src/example.c` is added into the file. After doing this, you ca
 **7.1 Inputting Data from External File**
 
 	Previously we've talked about writing data in `data.cal`. However, it is also possible to input values from an external file (such as a `.txt` file). To achieve this, native function is needed. Again, I will only be discussing in the case of C-backend. Suppose we have a `input.txt` file and we want to read the data in it. C code that will do the job is something like this:
+
 ```
 void try_file_open(FILE **file, const char *name, const char *rw)
 {
